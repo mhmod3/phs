@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نشاط (2): العلاقة بين تعجيل الجسم وكتلته بثبوت القوة — مختبر ثلاثي الأبعاد</title>
+    <meta
+      name="description"
+      content="نموذج مختبري ثلاثي الأبعاد تفاعلي لشرح وتجربة نشاط (2) في كتاب الفيزياء للصف الخامس العلمي (المنهج العراقي): العلاقة بين تعجيل الجسم وكتلته بثبوت القوة."
+    />
+
+    <!-- Native Arabic Screen Fonts + Technical Monospace -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- Verified Three.js r170 ES Module Import Map -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Desktop-Only Notice for Narrow Screens -->
+    <div id="desktop-only-guard" class="desktop-only-guard" role="dialog" aria-modal="true" aria-labelledby="guard-title">
+      <div class="desktop-guard-box">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+        </svg>
+        <h2 id="guard-title">هذا المختبر مصمّم لشاشات الكمبيوتر</h2>
+        <p>
+          للحصول على أفضل تجربة تفاعلية مع النموذج ثلاثي الأبعاد وسحب القبان الحلزوني ومقارنة المتجهات، يُرجى فتح الصفحة على شاشة حاسوب بعرض لا يقل عن <bdi dir="ltr">1024px</bdi>.
+        </p>
+        <button id="dismiss-desktop-guard" type="button" class="btn-secondary">متابعة العرض على أي حال</button>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <!-- Top Academic Bar -->
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+              <path d="M12 22V12" />
+              <path d="m3 7 9 5 9-5" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-kicker">
+              <span>فيزياء الخامس العلمي</span>
+              <span class="sep">·</span>
+              <span>الفصل الثالث: قوانين الحركة</span>
+              <span class="sep">·</span>
+              <span>ص <bdi dir="ltr">63–64</bdi></span>
+            </div>
+            <h1 class="brand-title">نشاط (2): العلاقة بين تعجيل الجسم وكتلته بثبوت القوة</h1>
+          </div>
+        </div>
+
+        <!-- Two Primary Interactive Modes -->
+        <nav class="mode-switcher" aria-label="أوضاع التجربة">
+          <button type="button" class="mode-btn is-active" data-mode="single" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+              <path d="M12 12 20 7.5" />
+              <path d="M12 12v9" />
+              <path d="M12 12 4 7.5" />
+            </svg>
+            <span>التجربة الفردية <bdi dir="ltr">(a / b / c)</bdi></span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="race" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6h16" />
+              <path d="M4 12h10" />
+              <path d="M4 18h6" />
+              <circle cx="20" cy="6" r="1.5" fill="currentColor" />
+              <circle cx="14" cy="12" r="1.5" fill="currentColor" />
+              <circle cx="10" cy="18" r="1.5" fill="currentColor" />
+            </svg>
+            <span>سباق مقارنة الكتل الثلاث</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <span class="kbd-hint">
+            <kbd>مسافة</kbd>
+            <span>تشغيل</span>
+            <kbd>R</kbd>
+            <span>إعادة</span>
+          </span>
+          <button id="open-book-drawer" type="button" class="book-guide-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 2 1 3 3 0 0 1 2-1h5.5A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5H14a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 18.5v-13Z" />
+              <path d="M12 4v19" />
+            </svg>
+            <span>دليل النشاط من الكتاب</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Desktop Split Workspace -->
+      <div class="workspace">
+        <!-- Control & Visual Comparison Rail (Inline-Start = Right in RTL) -->
+        <aside class="control-rail" aria-label="أدوات التحكم والمقارنة البصرية">
+          <!-- Section 1: Mass Configuration (Cases a, b, c) OR Race Lane Brief -->
+          <section class="rail-section">
+            <div class="section-header">
+              <h2 id="section1-title" class="section-title">حالات النشاط (تغيير الكتلة)</h2>
+              <span id="section1-tag" class="section-tag">الشكل (16)</span>
+            </div>
+
+            <div id="case-list" class="case-list">
+              <button type="button" class="case-btn is-active" data-case-select="a" aria-pressed="true">
+                <span class="case-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="6" y="8" width="12" height="11" rx="2" />
+                  </svg>
+                </span>
+                <span class="case-meta">
+                  <span class="case-name">الحالة <bdi dir="ltr">(a)</bdi> — المكعب الأول</span>
+                  <span class="case-sub">
+                    <span>الكتلة:</span>
+                    <bdi dir="ltr">m₁ = 1.0 kg</bdi>
+                  </span>
+                </span>
+                <span class="case-status">
+                  <span class="case-ratio-pill"><bdi dir="ltr">a₁</bdi></span>
+                  <span class="tested-check">تمت التجربة ✓</span>
+                </span>
+              </button>
+
+              <button type="button" class="case-btn" data-case-select="b" aria-pressed="false">
+                <span class="case-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3.5" y="6" width="17" height="13" rx="2" />
+                  </svg>
+                </span>
+                <span class="case-meta">
+                  <span class="case-name">الحالة <bdi dir="ltr">(b)</bdi> — ضعف الكتلة</span>
+                  <span class="case-sub">
+                    <span>الكتلة:</span>
+                    <bdi dir="ltr">m₂ = 2m₁ = 2.0 kg</bdi>
+                  </span>
+                </span>
+                <span class="case-status">
+                  <span class="case-ratio-pill"><bdi dir="ltr">a₂ = ½ a₁</bdi></span>
+                  <span class="tested-check">تمت التجربة ✓</span>
+                </span>
+              </button>
+
+              <button type="button" class="case-btn" data-case-select="c" aria-pressed="false">
+                <span class="case-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="12" width="16" height="8" rx="1.8" />
+                    <rect x="7" y="4" width="10" height="7.5" rx="1.6" />
+                  </svg>
+                </span>
+                <span class="case-meta">
+                  <span class="case-name">الحالة <bdi dir="ltr">(c)</bdi> — المكعبان معاً</span>
+                  <span class="case-sub">
+                    <span>الكتلة:</span>
+                    <bdi dir="ltr">m₁ + m₂ = 3.0 kg</bdi>
+                  </span>
+                </span>
+                <span class="case-status">
+                  <span class="case-ratio-pill"><bdi dir="ltr">a₃ = ⅓ a₁</bdi></span>
+                  <span class="tested-check">تمت التجربة ✓</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Visible only during 3-Lane Race Mode -->
+            <div id="race-brief" class="race-brief">
+              <p class="race-brief-text">
+                تُنسحب الكتل الثلاث في اللحظة نفسها بثلاثة قبابين حلزونية تشير جميعها إلى القراءة نفسها. لاحظ عند وصول <bdi dir="ltr">m₁</bdi> إلى <bdi dir="ltr">6 m</bdi> أن <bdi dir="ltr">m₂</bdi> تقطع <bdi dir="ltr">3 m</bdi> بالضبط، وأن <bdi dir="ltr">m₁+m₂</bdi> تقطع <bdi dir="ltr">2 m</bdi>.
+              </p>
+              <div class="race-lane-legend">
+                <div class="race-lane-chip">
+                  <strong style="color:var(--case-a)"><bdi dir="ltr">(a) m₁</bdi></strong>
+                  <span>نهاية <bdi dir="ltr">6 m</bdi></span>
+                </div>
+                <div class="race-lane-chip">
+                  <strong style="color:var(--case-b)"><bdi dir="ltr">(b) 2m₁</bdi></strong>
+                  <span>منتصف <bdi dir="ltr">3 m</bdi></span>
+                </div>
+                <div class="race-lane-chip">
+                  <strong style="color:var(--case-c)"><bdi dir="ltr">(c) 3m₁</bdi></strong>
+                  <span>ثلث <bdi dir="ltr">2 m</bdi></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Constant Horizontal Pulling Force (Spring Balance) -->
+          <section class="rail-section">
+            <div class="section-header">
+              <h2 class="section-title">قراءة القبان الحلزوني (القوة الأفقية)</h2>
+              <span class="section-tag is-constant">ثابتة أثناء المقارنة</span>
+            </div>
+
+            <div class="force-readout-row">
+              <span class="force-note">صافي القوة المؤثرة <bdi dir="ltr">∑F</bdi></span>
+              <span id="force-readout" class="force-main-val"><bdi dir="ltr">2.0 N</bdi></span>
+            </div>
+
+            <input
+              id="force-slider"
+              class="force-slider"
+              type="range"
+              min="1"
+              max="4"
+              step="0.5"
+              value="2"
+              aria-label="مقدار صافي القوة الأفقية الثابتة بالنيوتن"
+            />
+
+            <div class="force-presets" role="group" aria-label="قيم جاهزة للقوة الثابتة">
+              <button type="button" class="preset-btn" data-force-preset="1">
+                <bdi dir="ltr">1.0 N</bdi>
+                <small>خفيفة</small>
+              </button>
+              <button type="button" class="preset-btn is-active" data-force-preset="2">
+                <bdi dir="ltr">2.0 N</bdi>
+                <small>الكتاب</small>
+              </button>
+              <button type="button" class="preset-btn" data-force-preset="3">
+                <bdi dir="ltr">3.0 N</bdi>
+                <small>متوسطة</small>
+              </button>
+              <button type="button" class="preset-btn" data-force-preset="4">
+                <bdi dir="ltr">4.0 N</bdi>
+                <small>قصوى</small>
+              </button>
+            </div>
+          </section>
+
+          <!-- Section 3: Live 3D Vectors & Strobe Overlays -->
+          <section class="rail-section">
+            <div class="section-header">
+              <h2 class="section-title">المتجهات والمؤشرات البصرية</h2>
+            </div>
+            <div class="toggle-grid">
+              <button type="button" class="toggle-chip is-on" data-kind="force" data-toggle-key="force" aria-pressed="true">
+                <span class="swatch" aria-hidden="true"></span>
+                <span>متجه القوة <bdi dir="ltr">∑F</bdi></span>
+              </button>
+              <button type="button" class="toggle-chip is-on" data-kind="accel" data-toggle-key="accel" aria-pressed="true">
+                <span class="swatch" aria-hidden="true"></span>
+                <span>متجه التعجيل <bdi dir="ltr">a</bdi></span>
+              </button>
+              <button type="button" class="toggle-chip is-on" data-kind="vel" data-toggle-key="vel" aria-pressed="true">
+                <span class="swatch" aria-hidden="true"></span>
+                <span>متجه السرعة <bdi dir="ltr">v</bdi></span>
+              </button>
+              <button type="button" class="toggle-chip is-on" data-kind="strobe" data-toggle-key="strobe" aria-pressed="true">
+                <span class="swatch" aria-hidden="true"></span>
+                <span>آثار الزمن (<bdi dir="ltr">0.5 s</bdi>)</span>
+              </button>
+              <button type="button" class="toggle-chip is-on" data-kind="labels" data-toggle-key="labels" aria-pressed="true">
+                <span class="swatch" aria-hidden="true"></span>
+                <span>التسميات فوق المجسم</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Section 4: Visual Acceleration Comparison + Inverse Curve -->
+          <section class="rail-section">
+            <div class="section-header">
+              <h2 class="section-title">مقارنة التعجيل والمنحنى العكسي</h2>
+              <span class="section-tag"><bdi dir="ltr">a ∝ 1/m</bdi></span>
+            </div>
+
+            <div id="compare-bars" class="compare-bars" aria-label="مقارنة نسب التعجيل للكتل الثلاث"></div>
+
+            <div class="chart-wrap">
+              <svg id="inverse-chart" class="inverse-chart-svg" role="img" aria-label="رسم بياني يوضح التناسب العكسي بين التعجيل والكتلة بثبوت القوة"></svg>
+            </div>
+
+            <div id="conclusion-strip" class="conclusion-strip" aria-live="polite"></div>
+          </section>
+        </aside>
+
+        <!-- Primary 3D Laboratory Stage Hero -->
+        <main class="stage-column">
+          <div class="canvas-viewport">
+            <canvas id="lab-canvas" aria-label="نموذج مختبري ثلاثي الأبعاد لسحب مكعبات الثلج بالقبان الحلزوني على سطح أفقي أملس"></canvas>
+
+            <!-- Screen-projected 3D Labels -->
+            <div id="labels-layer" class="labels-layer" aria-hidden="true"></div>
+
+            <!-- Live Drag Readout Tooltip -->
+            <div id="drag-tooltip" class="drag-tooltip" aria-live="polite"></div>
+
+            <!-- Top-Start Camera Perspectives & Slow Motion Controls -->
+            <div class="stage-toolbar">
+              <div class="tool-group" role="group" aria-label="زاوية الكاميرا">
+                <button type="button" class="tool-btn is-active" data-cam-preset="perspective">منظور ثلاثي الأبعاد</button>
+                <button type="button" class="tool-btn" data-cam-preset="front">أمامي (كالكتاب)</button>
+                <button type="button" class="tool-btn" data-cam-preset="top">علوي (السباق)</button>
+                <button type="button" class="tool-btn" data-cam-preset="reset" title="إعادة الكاميرا للوضع الافتراضي">إعادة الزاوية</button>
+              </div>
+
+              <div class="tool-group" role="group" aria-label="سرعة الزمن">
+                <button type="button" class="tool-btn is-active" data-speed="1"><bdi dir="ltr">1×</bdi></button>
+                <button type="button" class="tool-btn" data-speed="0.5"><bdi dir="ltr">0.5×</bdi> بطيء</button>
+                <button type="button" class="tool-btn" data-speed="0.25"><bdi dir="ltr">0.25×</bdi> دقيق</button>
+              </div>
+            </div>
+
+            <!-- Top-End Live Mathematical HUD -->
+            <div id="stage-hud" class="stage-hud" aria-live="polite"></div>
+
+            <!-- Subtle PhET-style Interaction Prompt (auto-hides on first action) -->
+            <div id="interaction-hint" class="interaction-hint">
+              <span class="hint-pulse-dot" aria-hidden="true"></span>
+              <span>اسحب حلقة القبان النحاسية لليمين مباشرة أو اضغط «ابدأ السحب»</span>
+            </div>
+
+            <div class="orbit-caption">تدوير: السحب بالزر الأيسر · تقريب: عجلة الفأرة · تحريك: الزر الأيمن</div>
+          </div>
+
+          <!-- Bottom Playback & Track Position Dock -->
+          <footer class="playback-dock">
+            <div class="dock-controls">
+              <button id="play-btn" type="button" class="btn-primary">
+                <svg id="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6 4.5v15l13-7.5-13-7.5Z" />
+                </svg>
+                <svg id="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display:none" aria-hidden="true">
+                  <rect x="6" y="4.5" width="4.5" height="15" rx="1" />
+                  <rect x="13.5" y="4.5" width="4.5" height="15" rx="1" />
+                </svg>
+                <span id="play-btn-text">ابدأ السحب بثبوت القوة</span>
+              </button>
+
+              <button id="reset-btn" type="button" class="btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>إعادة</span>
+              </button>
+            </div>
+
+            <!-- Live 0m - 6m Position Strip -->
+            <div class="track-monitor">
+              <div class="track-monitor-head">
+                <span id="track-status-text">موقع المكعب على السطح الأملس</span>
+                <span id="track-time-text" class="mono-inline"><bdi dir="ltr">t = 0.00 s</bdi></span>
+              </div>
+              <div class="track-rail" aria-hidden="true">
+                <span class="track-ref-mark" style="left: 33.33%" title="2m (⅓)"></span>
+                <span class="track-ref-mark" style="left: 50%" title="3m (½)"></span>
+                <span id="track-marker-c" class="track-marker m-c" style="left: 0%; display:none"></span>
+                <span id="track-marker-b" class="track-marker m-b" style="left: 0%; display:none"></span>
+                <span id="track-marker-a" class="track-marker m-a" style="left: 0%"></span>
+              </div>
+              <div class="track-scale-nums">
+                <span>0m</span>
+                <span>1m</span>
+                <span>2m (⅓)</span>
+                <span>3m (½)</span>
+                <span>4m</span>
+                <span>5m</span>
+                <span>6m</span>
+              </div>
+            </div>
+
+            <button id="next-step-btn" type="button" class="next-step-btn">
+              <span id="next-step-label">التالي: المكعب m₂ (b)</span>
+              <!-- Left-pointing chevron = forward progression in RTL -->
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+          </footer>
+        </main>
+      </div>
+    </div>
+
+    <!-- Slide-Over Textbook Reference Drawer (Pages 63–64) -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <aside id="textbook-drawer" class="textbook-drawer" aria-hidden="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawer-title">دليل النشاط (2) من الكتاب المدرسي</h2>
+          <p>فيزياء الخامس العلمي · الفصل الثالث (ص <bdi dir="ltr">63–64</bdi> / PDF <bdi dir="ltr">59–60</bdi>)</p>
+        </div>
+        <button id="close-book-drawer" type="button" class="drawer-close-btn" aria-label="إغلاق الدليل">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="book-block">
+          <h3>أدوات النشاط</h3>
+          <ul class="book-tools-list">
+            <li>قبان حلزوني</li>
+            <li>مكعبان من الثلج (<bdi dir="ltr">m₁</bdi> و <bdi dir="ltr">m₂ = 2m₁</bdi>)</li>
+            <li>سطح أفقي أملس</li>
+          </ul>
+        </div>
+
+        <div class="book-block">
+          <h3>خطوات النشاط</h3>
+          <ol class="book-steps-list">
+            <li>ضع مكعب الثلج الأول الذي كتلته <bdi dir="ltr">m₁</bdi> على السطح الأفقي الأملس، وثبّت أحد طرفي القبان الحلزوني بالمكعب وأمسك طرفه الآخر بيدك.</li>
+            <li>
+              <strong>الشكل <bdi dir="ltr">(16a)</bdi>:</strong> اسحب المكعب الأول بقوة أفقية مقدارها <bdi dir="ltr">∑F</bdi> (تُقرأ ثابتة على القبان الحلزوني)، تجد أن المكعب يتحرك بتعجيل معيّن <bdi dir="ltr">a₁</bdi>.
+            </li>
+            <li>
+              <strong>الشكل <bdi dir="ltr">(16b)</bdi>:</strong> ضع مكعب الثلج الثاني الذي كتلته ضعف كتلة الأول (<bdi dir="ltr">m₂ = 2m₁</bdi>) على السطح الأملس، واسحبه بالقوة الأفقية نفسها <bdi dir="ltr">∑F</bdi>، تجد أنه يتحرك بتعجيل يساوي نصف التعجيل الأول: <bdi dir="ltr">a₂ = a₁ / 2</bdi>.
+            </li>
+            <li>
+              <strong>الشكل <bdi dir="ltr">(16c)</bdi>:</strong> ضع المكعب <bdi dir="ltr">m₁</bdi> فوق المكعب <bdi dir="ltr">m₂</bdi> لتصبح الكتلة الكلية (<bdi dir="ltr">3m₁</bdi>) واسحب المجموعة بالقوة الأفقية نفسها <bdi dir="ltr">∑F</bdi>، تجد أن التعجيل يقل إلى الثلث: <bdi dir="ltr">a₃ = a₁ / 3</bdi>.
+            </li>
+          </ol>
+        </div>
+
+        <div class="book-note-box">
+          <strong>لماذا مكعبات ثلج وسطح أفقي أملس؟</strong><br />
+          اختير الثلج مع السطح الأملس لأن طبقة الماء الرقيقة أسفل الثلج تجعل قوة الاحتكاك مهملة تقريباً، فتكون قوة سحب القبان الحلزوني هي نفسها صافي القوة الأفقية المؤثرة (<bdi dir="ltr">∑F</bdi>) بدقة عالية.
+        </div>
+
+        <div class="book-conclusion-box">
+          <h3>الاستنتاج من النشاط</h3>
+          <p>
+            يتناسب تعجيل الجسم <strong>تناسباً عكسياً</strong> مع كتلته عند ثبوت صافي القوة المؤثرة فيه. وبدمج هذا النشاط مع نشاط (1) نحصل على الصيغة الرياضية لقانون نيوتن الثاني:
+          </p>
+          <div class="formula-row">
+            <span>a ∝ 1 / m</span>
+            <span>→</span>
+            <span>a = ∑F / m</span>
+            <span>→</span>
+            <span>∑F = m · a</span>
+          </div>
+          <p style="font-size:0.82rem;color:var(--ink-secondary)">
+            حيث <bdi dir="ltr">1 N</bdi> هو صافي القوة التي تكسب كتلة مقدارها <bdi dir="ltr">1 kg</bdi> تعجيلاً مقداره <bdi dir="ltr">1 m/s²</bdi>.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Design Tokens — Bright Academic Physics Laboratory
+   Activity 2: Relationship Between Acceleration and Mass at Constant Force
+   Iraqi 5th Scientific Physics Curriculum (Pages 63–64)
+   ========================================================================== */
+
+:root {
+  /* Palette: Warm Alabaster Paper & Precision Lab Surfaces */
+  --bg-canvas: #f3f1ea;
+  --bg-panel: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eae6dc;
+  --bg-hover: #e3ded1;
+  --bg-stage: #ece9e1;
+
+  /* Borders & Hairlines */
+  --border-hairline: #dcd6c8;
+  --border-strong: #bfb7a5;
+
+  /* Typography Ink Hierarchy (High Contrast) */
+  --ink-primary: #17202a;
+  --ink-secondary: #4a5766;
+  --ink-muted: #6f7c8a;
+  --ink-inverse: #faf9f5;
+
+  /* Semantic Physics Colors (Strictly Functional) */
+  --phys-force: #c43e26;
+  --phys-force-soft: #faeae6;
+  --phys-force-border: #e7b5aa;
+
+  --phys-accel: #19569a;
+  --phys-accel-soft: #e6effa;
+  --phys-accel-border: #afc9e8;
+
+  --phys-vel: #0f766e;
+  --phys-vel-soft: #e4f4f2;
+  --phys-vel-border: #a7dad4;
+
+  --phys-mass: #2d7396;
+  --phys-mass-soft: #e6f2f8;
+  --phys-mass-border: #b3d4e5;
+
+  --phys-brass: #9a6b22;
+  --phys-brass-soft: #f7efe0;
+  --phys-brass-border: #dfcba3;
+
+  /* Case-specific visual markers for comparison */
+  --case-a: #19569a;
+  --case-b: #b36b19;
+  --case-c: #0f766e;
+
+  /* Typography Families (Native Arabic Screen Fonts + Technical Mono) */
+  --font-display: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+
+  /* Type Scale (Generous for Arabic Script Readability) */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.95rem;
+  --text-md: 1.05rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.35rem;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Radii (Crisp Instrument Precision, Not Overly Bubbly) */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Subtle Physical Elevation */
+  --shadow-sm: 0 1px 2px rgba(23, 32, 42, 0.06);
+  --shadow-md: 0 4px 14px rgba(23, 32, 42, 0.08);
+  --shadow-drawer: 8px 0 30px rgba(23, 32, 42, 0.14);
+
+  /* Layout Dimensions (Desktop Workstation) */
+  --topbar-height: 58px;
+  --rail-width: 392px;
+  --dock-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
